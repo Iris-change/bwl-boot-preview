@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BWL — BEST WORLD · WORLD AT ITS BEST</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body, #app {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #010207;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        color: #c8f7ff;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Restrained Luxury Cyber Telemetry Overlay */
+      .telemetry-corner {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+        font-size: 10px;
+        line-height: 1.55;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(142, 236, 255, 0.72);
+        transition: opacity 0.25s ease;
+      }
+      #tel-tl {
+        top: 24px;
+        left: 28px;
+      }
+      #tel-tr {
+        top: 24px;
+        right: 28px;
+        text-align: right;
+      }
+      #tel-bl {
+        bottom: 24px;
+        left: 28px;
+      }
+      .tel-accent {
+        color: #4bf2ff;
+        font-weight: 600;
+      }
+      .tel-mag {
+        color: #ff58c6;
+      }
+      .tel-bar-wrap {
+        width: 148px;
+        height: 2px;
+        margin-top: 6px;
+        background: rgba(75, 242, 255, 0.14);
+        overflow: hidden;
+      }
+      #tel-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #2be4ff, #ff4cc4);
+        box-shadow: 0 0 8px rgba(75, 242, 255, 0.85);
+      }
+
+      /* Final Emblem Tagline */
+      #bwl-tagline {
+        position: fixed;
+        left: 50%;
+        bottom: 11.5%;
+        transform: translateX(-50%);
+        z-index: 11;
+        pointer-events: none;
+        font-size: 13px;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        color: rgba(208, 249, 255, 0.92);
+        text-shadow: 0 0 18px rgba(64, 232, 255, 0.62);
+        white-space: nowrap;
+        opacity: 0;
+      }
+
+      /* Live Hover Crosshair Coordinate Readout (Interactive Globe Mode) */
+      #hover-reticle {
+        position: fixed;
+        z-index: 15;
+        pointer-events: none;
+        display: none;
+        transform: translate(14px, -50%);
+        padding: 4px 8px;
+        background: rgba(2, 8, 22, 0.78);
+        border: 1px solid rgba(75, 242, 255, 0.42);
+        border-radius: 4px;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: #9ff6ff;
+        white-space: nowrap;
+      }
+
+      /* Interactive Mode Action Dock */
+      #interactive-bar {
+        position: fixed;
+        right: 28px;
+        bottom: 22px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #interactive-bar button,
+      #hud-panel button {
+        background: rgba(6, 16, 36, 0.72);
+        color: #a9f4ff;
+        border: 1px solid rgba(75, 242, 255, 0.34);
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-family: inherit;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: all 0.2s ease;
+      }
+      #interactive-bar button:hover,
+      #hud-panel button:hover {
+        border-color: rgba(75, 242, 255, 0.85);
+        background: rgba(14, 42, 80, 0.85);
+        box-shadow: 0 0 14px rgba(56, 228, 255, 0.25);
+      }
+      #interactive-bar button.active {
+        border-color: rgba(255, 88, 198, 0.8);
+        background: rgba(130, 22, 96, 0.42);
+        color: #ffd8f4;
+      }
+
+      /* Optional Tuning HUD Panel (H) */
+      #hud-panel {
+        position: fixed;
+        right: 28px;
+        bottom: 62px;
+        width: 268px;
+        padding: 12px 14px;
+        background: rgba(3, 10, 24, 0.82);
+        border: 1px solid rgba(75, 242, 255, 0.35);
+        border-radius: 6px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        backdrop-filter: blur(10px);
+        z-index: 22;
+        display: none;
+      }
+      #hud-panel.visible { display: block; }
+      #hud-panel .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      #hud-panel .row:last-child { margin-bottom: 0; }
+      #hud-panel label { color: #8ee8ff; white-space: nowrap; }
+      #hud-panel input[type="range"] { flex: 1; accent-color: #36e8ff; cursor: pointer; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BHB2CfDL.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="tel-tl" class="telemetry-corner">
+      <div><span class="tel-accent">BWL.OS</span> // NEURAL CORE v4.2</div>
+      <div id="tel-phase">COLD BOOT SELF-TEST</div>
+      <div class="tel-bar-wrap"><div id="tel-bar-fill"></div></div>
+    </div>
+
+    <div id="tel-tr" class="telemetry-corner">
+      <div>UPLINK: <span id="tel-pct" class="tel-accent">00%</span></div>
+      <div>HEX-SHIELD: <span id="tel-shield" class="tel-mag">STANDBY</span></div>
+    </div>
+
+    <div id="tel-bl" class="telemetry-corner">
+      <div id="tel-coords">LAT +21.00° · LON +104.00°</div>
+      <div id="tel-nodes">NODES SYNCED: 40,000</div>
+    </div>
+
+    <div id="bwl-tagline" translate="no">BEST WORLD · WORLD AT ITS BEST</div>
+    <div id="hover-reticle"></div>
+
+    <div id="interactive-bar">
+      <button id="btn-globe">Globe Explore (G)</button>
+      <button id="btn-morph">Morph BWL (Space)</button>
+      <button id="btn-replay">Replay Boot (R)</button>
+      <button id="btn-hud">HUD (H)</button>
+    </div>
+
+    <div id="hud-panel">
+      <div class="row">
+        <label for="scrub-time">Boot <span id="val-time">0.0s</span></label>
+        <input id="scrub-time" type="range" min="0" max="12" step="0.05" value="0" />
+      </div>
+      <div class="row">
+        <label for="bloom-str">Bloom <span id="val-bloom">0.62</span></label>
+        <input id="bloom-str" type="range" min="0" max="1.5" step="0.05" value="0.62" />
+      </div>
+      <div class="row">
+        <label for="chrom-str">Chromatic <span id="val-chrom">1.0x</span></label>
+        <input id="chrom-str" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+      </div>
+    </div>
+
+  </body>
+</html>
