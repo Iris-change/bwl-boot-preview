@@ -5,6 +5,12 @@
     <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BWL — BEST WORLD · WORLD AT ITS BEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       html, body, #app {
@@ -70,22 +76,66 @@
         box-shadow: 0 0 8px rgba(75, 242, 255, 0.85);
       }
 
-      /* Final Emblem Tagline */
+      /* Final Emblem Editorial Brand Lockup & Resonance Story */
       #bwl-tagline {
         position: fixed;
         left: 50%;
-        bottom: 11.5%;
+        bottom: 9.5%;
         transform: translateX(-50%);
         z-index: 11;
         pointer-events: none;
-        font-size: 13px;
-        letter-spacing: 0.42em;
-        text-transform: uppercase;
-        color: rgba(208, 249, 255, 0.92);
-        text-shadow: 0 0 18px rgba(64, 232, 255, 0.62);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Outfit', 'Avenir Next', 'Century Gothic', 'Segoe UI Variable Display',
+          'Segoe UI', -apple-system, sans-serif;
         white-space: nowrap;
         opacity: 0;
       }
+      #bwl-tagline .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: clamp(18px, 1.9vw, 24px);
+        line-height: 1;
+      }
+      #bwl-tagline .brand-strong {
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        color: #f6fbff;
+        text-shadow: 0 2px 22px rgba(120, 224, 255, 0.28);
+      }
+      #bwl-tagline .brand-rule {
+        width: 1px;
+        height: 18px;
+        background: linear-gradient(180deg, transparent, rgba(205, 240, 255, 0.65), transparent);
+      }
+      #bwl-tagline .brand-light {
+        font-weight: 300;
+        letter-spacing: 0.24em;
+        color: rgba(218, 242, 255, 0.90);
+        text-shadow: 0 2px 20px rgba(96, 212, 255, 0.22);
+      }
+      #bwl-story {
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        color: rgba(196, 232, 255, 0.56);
+        transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+      }
+      #bwl-story.active {
+        color: rgba(235, 248, 255, 0.92);
+      }
+      #bwl-story .story-key {
+        font-weight: 600;
+        margin-right: 10px;
+        letter-spacing: 0.20em;
+        text-transform: uppercase;
+      }
+      #bwl-story .story-key.gold { color: #ffd484; }
+      #bwl-story .story-key.cyan { color: #67f2ff; }
+      #bwl-story .story-key.ice { color: #eef9ff; }
 
       /* Live Hover Crosshair Coordinate Readout (Interactive Globe Mode) */
       #hover-reticle {
@@ -221,7 +271,7 @@
       #hud-panel label { color: #8ee8ff; white-space: nowrap; }
       #hud-panel input[type="range"] { flex: 1; accent-color: #36e8ff; cursor: pointer; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Pgkeyfyh.js"></script>
+    <script type="module" crossorigin src="./assets/index-DkDvov2K.js"></script>
   </head>
   <body>
     <div id="app"></div>
@@ -242,7 +292,14 @@
       <div id="tel-nodes">NODES SYNCED: 40,000</div>
     </div>
 
-    <div id="bwl-tagline" translate="no">BEST WORLD · WORLD AT ITS BEST</div>
+    <div id="bwl-tagline" translate="no">
+      <div class="brand-lockup">
+        <span class="brand-strong">BEST WORLD</span>
+        <span class="brand-rule"></span>
+        <span class="brand-light">WORLD AT ITS BEST</span>
+      </div>
+      <div id="bwl-story">Click b · W · L to resonate</div>
+    </div>
     <div id="hover-reticle"></div>
     <button id="sg-ignite-prompt" type="button" translate="no">
       <span class="sg-dot"></span>
