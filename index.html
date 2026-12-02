@@ -104,13 +104,16 @@
         white-space: nowrap;
       }
 
-      /* Interactive Singapore Click-to-Ignite Prompt */
+      /* Interactive Singapore Click-to-Ignite Prompt (GPU transform3d only — zero layout reflow) */
       #sg-ignite-prompt {
         position: fixed;
         z-index: 16;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, 0);
+        left: 0;
+        top: 0;
+        --sg-x: 50vw;
+        --sg-y: 50vh;
+        transform: translate3d(calc(var(--sg-x) - 50%), var(--sg-y), 0);
+        will-change: transform, opacity;
         display: flex;
         align-items: center;
         gap: 9px;
@@ -129,14 +132,14 @@
         opacity: 0;
         pointer-events: none;
         cursor: pointer;
-        transition: opacity 0.28s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: opacity 0.28s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
       #sg-ignite-prompt.visible {
         opacity: 1;
         pointer-events: auto;
       }
       #sg-ignite-prompt:hover {
-        transform: translate(-50%, 0) scale(1.04);
+        transform: translate3d(calc(var(--sg-x) - 50%), var(--sg-y), 0) scale(1.04);
         border-color: rgba(255, 220, 148, 0.95);
         box-shadow: 0 0 28px rgba(255, 186, 86, 0.48), inset 0 0 14px rgba(75, 242, 255, 0.22);
       }
@@ -218,7 +221,7 @@
       #hud-panel label { color: #8ee8ff; white-space: nowrap; }
       #hud-panel input[type="range"] { flex: 1; accent-color: #36e8ff; cursor: pointer; }
     </style>
-    <script type="module" crossorigin src="./assets/index-dC0NzLDe.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dp_j7qly.js"></script>
   </head>
   <body>
     <div id="app"></div>
